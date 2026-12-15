@@ -27,7 +27,7 @@ Gemini能不能用，主要看节点落地IP的类型，不看"哪家加速器�
 
 ## 快速开始
 
-**不想装Python：直接下载exe。** 到[Releases](https://github.com/yunlong-wang11111/gemini-ip-checker/releases/latest)
+**不想装Python：直接下载exe。** 到[Releases](https://github.com/Amano-Tooko/gemini-ip-checker/releases/latest)
 下载 `gemini-ip-checker.exe`（Windows 64位，免安装，约30MB），双击打开，点「开始检测」就行。
 第一次启动要先解压，稍等几秒。
 
@@ -37,7 +37,7 @@ Gemini能不能用，主要看节点落地IP的类型，不看"哪家加速器�
 **用源码运行：** 环境是Windows + Python 3.8以上（[python.org](https://www.python.org/downloads/)的安装包自带tkinter）。
 
 ```powershell
-git clone https://github.com/yunlong-wang11111/gemini-ip-checker.git
+git clone https://github.com/Amano-Tooko/gemini-ip-checker.git
 cd gemini-ip-checker
 python gemini_ip_gui.py
 ```

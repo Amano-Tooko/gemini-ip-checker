@@ -19,7 +19,7 @@ VSVersionInfo(
         StringStruct('OriginalFilename', 'gemini-ip-checker.exe'),
         StringStruct('ProductName', 'Gemini IP Checker'),
         StringStruct('ProductVersion', '1.0.0.0'),
-        StringStruct('LegalCopyright', 'MIT License - https://github.com/yunlong-wang11111/gemini-ip-checker')
+        StringStruct('LegalCopyright', 'MIT License - https://github.com/Amano-Tooko/gemini-ip-checker')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
