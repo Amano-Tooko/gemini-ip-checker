@@ -1,9 +1,33 @@
-# Gemini节点检测
+# Gemini 节点检测
+
+<p align="center">
+  <img src="preview.png" alt="界面预览" width="720">
+</p>
+
+<h3 align="center">你的节点能不能干净地访问 Google Gemini？</h3>
+
+<p align="center">
+Windows + Python · 图形界面 + 命令行 · 零第三方依赖<br>
+查出口 IP / 国家 / ASN / 机房标记，比对 Cloudflare 看到的出口，并实测 Gemini 是否被拦截
+</p>
+
+<p align="center">
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
+  <a href="#命令行">命令行</a> &nbsp;·&nbsp;
+  <a href="#怎么读结论">怎么读结论</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Amano-Tooko/gemini-ip-checker/releases/latest">下载 exe</a>
+</p>
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)]
+[![Platform](https://img.shields.io/badge/platform-Windows-0078d4.svg)]
+[![GitHub stars](https://img.shields.io/github/stars/Amano-Tooko/gemini-ip-checker?style=social)](https://github.com/Amano-Tooko/gemini-ip-checker/stargazers)
+[![Release](https://img.shields.io/github/v/release/Amano-Tooko/gemini-ip-checker)](https://github.com/Amano-Tooko/gemini-ip-checker/releases)
+
+---
 
 > 检测你的加速器 / 代理 / 机场节点的出口IP，能不能**干净地**访问Google Gemini。
 > Windows + Python，有图形界面也有命令行，不用装任何第三方库。
-
-![界面预览](preview.png)
 
 ## 为什么需要它
 
@@ -118,3 +142,5 @@ build_exe.bat
 ## License
 
 [MIT](LICENSE)
+
+如果这个工具对你有用，点个 star 会让更多人看到它。
