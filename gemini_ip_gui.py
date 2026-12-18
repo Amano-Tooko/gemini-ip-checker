@@ -117,7 +117,11 @@ def run_detect(proxy, timeout=20.0, cancel=None):
     for r in reasons:
         add(f"  · {r}\n", "dim")
     add("─" * 44 + "\n", "dim")
-    add("时区设 Asia/Tokyo、浏览器语言加 ja-JP，再用无痕窗口复测一次。\n", "dim")
+    if cc not in ("JP", "SG"):
+        add("若只是浏览器环境对不上：可把时区设 Asia/Tokyo、浏览器语言加 ja-JP，再用无痕窗口复测；"
+            "出口本身带机房/代理标记时，改时区没用。\n", "dim")
+    else:
+        add("若仍提示不支持：先用无痕窗口复测（清掉登录态/缓存），还不行多半是账号归属地的问题。\n", "dim")
     return segs, score, kind
 
 
@@ -411,7 +415,16 @@ class App(tk.Tk):
 
 # --------------------------------------------------------------------------
 def _selftest():
-    segs, score, kind = run_detect(None, timeout=8)
+    # 2026-12-18：与 GUI / check_gemini_ip.py 对齐——selftest 也自动识别本地 HTTP 代理
+    # （此前直接 run_detect(None) → 显示"直连（不读系统代理）"，跟 GUI/CLI 的自动识别不一致）。
+    proxy = None
+    try:
+        port = core.detect_local_proxy()
+        if port:
+            proxy = f"http://127.0.0.1:{port}"
+    except Exception:
+        proxy = None
+    segs, score, kind = run_detect(proxy, timeout=8)
     for text, _tag in segs:
         sys.stdout.write(text)
     sys.stdout.write(f"\nSCORE={score} KIND={kind}\n")

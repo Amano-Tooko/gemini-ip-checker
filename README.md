@@ -74,7 +74,7 @@ python gemini_ip_gui.py
 | 命令 | 作用 |
 |---|---|
 | `python gemini_ip_gui.py` | 图形界面 |
-| `python gemini_ip_gui.py --selftest` | 不开界面，直接出一份报告 |
+| `python gemini_ip_gui.py --selftest` | 不开界面，直接出一份报告（和 GUI/CLI 一样自动识别本地 HTTP 代理） |
 | `python check_gemini_ip.py` | 命令行版，自动识别本地代理；识别不到就直连 |
 | `python check_gemini_ip.py --direct` | 真直连（不读系统代理）；TUN模式用这个 |
 | `python check_gemini_ip.py --proxy 127.0.0.1:7890` | 指定HTTP代理 |
@@ -107,6 +107,15 @@ python gemini_ip_gui.py
 - **两个探测看到的必须是同一个出口。** ip-api和Cloudflare看到的出口不在同一个国家，说明有流量没走同一条路：
   最常见的是TUN模式下IPv6没被加速器接管，也可能是代理按目标分流。这时查到的IP未必是Gemini实际走的那个，
   会扣分并写明。
+
+## 关于「地区」的说明
+
+- **出口国家本身不扣分**：日本 / 新加坡只是注记（这两地通过率通常好一些），真正的扣分项是机房 IP（hosting）、
+  被标成代理（proxy）、两个探测看到的出口不在同一国、以及 Gemini 实测被地区拦截等。
+- **「时区设 Asia/Tokyo、语言加 ja-JP」只是浏览器侧的排查手段**（排除时区/语言引发的验证），
+  改不了出口 IP 的机房/代理标记——出口本身是机房 IP 的话，改时区没用。
+- 报告末尾的建议会按出口地区不同而变：日区/新加坡给的是"无痕窗口复测/账号归属地"的提示；
+  其他地区才给"改时区/语言"的提示。
 
 ## 测出来"干净"，Gemini却还是提示不支持
 
